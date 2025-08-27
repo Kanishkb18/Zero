@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 10% 3.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar styles */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/30;
+}
+
+/* Email content styles */
+.email-content {
+  @apply prose prose-sm max-w-none dark:prose-invert;
+}
+
+.email-content img {
+  @apply max-w-full h-auto;
+}
+
+.email-content blockquote {
+  @apply border-l-4 border-muted-foreground/20 pl-4 italic;
+}
+
+.email-content pre {
+  @apply bg-muted p-4 rounded-lg overflow-x-auto;
+}
+
+.email-content table {
+  @apply border-collapse border border-border;
+}
+
+.email-content th,
+.email-content td {
+  @apply border border-border p-2;
+}
+
+/* Loading animations */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Custom focus styles */
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+}
+
+/* Drag and drop styles */
+.drag-over {
+  @apply border-primary border-2 border-dashed bg-primary/5;
+}
+
+/* Email composition styles */
+.compose-editor {
+  @apply min-h-[200px] p-4 border border-border rounded-md focus-within:ring-2 focus-within:ring-ring;
+}
+
+.compose-editor .ProseMirror {
+  @apply outline-none;
+}
+
+.compose-editor .ProseMirror p.is-editor-empty:first-child::before {
+  @apply text-muted-foreground;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Attachment styles */
+.attachment-item {
+  @apply flex items-center gap-2 p-2 border border-border rounded-md bg-muted/50;
+}
+
+/* Thread styles */
+.thread-item {
+  @apply border-b border-border last:border-b-0 hover:bg-muted/50 transition-colors;
+}
+
+.thread-item.unread {
+  @apply bg-primary/5 border-l-4 border-l-primary;
+}
+
+.thread-item.selected {
+  @apply bg-primary text-primary-foreground;
+}
+
+/* Sidebar styles */
+.sidebar-item {
+  @apply flex items-center gap-2 px-3 py-2 rounded-md hover:bg-muted transition-colors;
+}
+
+.sidebar-item.active {
+  @apply bg-primary text-primary-foreground;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .hide-mobile {
+    @apply hidden;
+  }
+  
+  .compose-editor {
+    @apply min-h-[150px];
+  }
+}
